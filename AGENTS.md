@@ -1,56 +1,26 @@
 # Amber Monochrome Theme
 
-Custom Omarchy theme — retro CRT amber phosphor monochrome.
+Custom Omarchy theme: retro CRT amber phosphor monochrome.
+
+## Maintaining This File
+
+This file records design intent and working rules only.
+
+- Do not record concrete values here: hex colors, blend ratios, sizes, or other parameters. The theme files are the source of truth for values.
+- Do not describe how a file or override is implemented, or how Omarchy processes it. Read the file or Omarchy itself instead.
+- Tweaking a value or an implementation does not require updating this file. Update it only when the design intent or a working rule changes.
 
 ## Design Concept
 
-- Background is deep warm-black (`#0c0c0c`), like old CRT glass
-- Main text is soft glowing amber (`#c9a36a`)
-- Single fixed accent (`#e68e0d`) is reserved for the brightest highlights: selections, shortcuts, graph peaks, workspace markers
-- Every semantic color stays in the black → dark amber-brown → golden amber → bright amber family
-- No cool grays or unrelated hues
-
-## Color Palette
-
-| Role | Color | Hex |
-|------|-------|-----|
-| Accent | brightest phosphor highlight, `blue` | `#e68e0d` |
-| Selection | dim lit phosphor area | `#2a1f12` |
-| Foreground | main phosphor text | `#c9a36a` |
-| Bright foreground | full-intensity phosphor | `#f8e8c0` |
-| Background | deep CRT black | `#0c0c0c` |
-| Muted | comments, inactive | `#5f4635` |
-
-## Color Rules
-
-- Accent is the only high-saturation highlight
-- "Red" slots stay dim amber-brown so alerts still read on an amber tube
-- Yellow/green/cyan are golden or warm-amber variants, not cool hues
-- Omarchy 4.0 maps terminal/editor cursor to `bright_foreground`; do not rely on a `cursor` key
-- Active Hyprland border uses the accent at 45deg via `hyprland_active_border`
-
-## Theme Files
-
-- `colors.toml` - Omarchy 4.0 semantic palette (source of truth for generated app configs)
-- `shell.lock.toml` - Lock-screen chrome override (amber borders)
-- `bar/workspaces.qml` - 4.0 bar override: focused/urgent workspace markers use `accent`
-- `btop.theme` - btop override to keep the CRT amber graph ramp
-- `neovim.lua` - Neovim colorscheme (matteblack)
-- `vscode.json` - VS Code theme (Matte Black)
-- `keyboard.rgb` - Keyboard RGB color
-- `icons.theme` - Icon theme (Yaru-dark)
-- `unlock.png` - Lock-screen shape asset
-- `preview.png` - Desktop preview
-- `preview-unlock.png` - Lock-screen preview image
-- `backgrounds/` - Wallpapers
+- Deep warm-black background, like old CRT glass, with soft glowing amber text
+- A single accent is reserved for the brightest highlights
+- Every color stays in the black, dark amber-brown, golden amber, bright amber family; no cool grays or unrelated hues
+- Alerts stay within the amber family and still read on an amber tube
+- Text-heavy surfaces stay close to neutral, with only a hint of amber
 
 ## Local Development
 
-Omarchy 4.0 copies the theme into `~/.local/state/omarchy/current/theme` and generates app configs from `colors.toml`. After editing theme files, run `omarchy theme refresh` (or `omarchy theme set <name>`). Saving a file is not enough.
-
-A symlink from `~/.config/omarchy/themes/<name>` to a working copy is enough for iteration. `omarchy theme update` skips symlinks.
-
-`bar/workspaces.qml` is a custom bar widget. To use it, point the `omarchy.workspaces` entry in `~/.config/omarchy/shell.json` at that file with `type = "qml"`.
+After editing theme files, re-apply the theme with `omarchy theme refresh` (or `omarchy theme set <name>`). Saving a file is not enough.
 
 ## Public Repository
 
